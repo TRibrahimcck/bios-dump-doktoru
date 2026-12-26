@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; img-src 'none'; frame-src 'none'">
+<title>BIOS Dump Doktoru</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <h1>BIOS Dump Doktoru</h1>
+  <p>Çipe yazmadan önce yedeğini kontrol et. Dosyalar bu bilgisayardan çıkmaz.</p>
+</header>
+<main>
+  <section class="yuvalar" aria-label="Dosya seçimi">
+    <label class="yuva" id="yuva0"><input type="file" id="dosya0"><b>1. okuma</b><span id="ad0">Dosyayı seç veya buraya bırak</span></label>
+    <label class="yuva" id="yuva1"><input type="file" id="dosya1"><b>2. okuma</b><span id="ad1">Aynı çipin ikinci okuması</span></label>
+  </section>
+  <div class="ornekler"><span>Dosyan yoksa örnek dene:</span><span id="ornekler"></span><button id="temizle" hidden>Temizle</button></div>
+  <p id="hata" role="alert" hidden></p>
+  <div id="rapor" hidden>
+    <section id="sonuc" aria-live="polite"><h2 id="sonucAd"></h2><p id="sonucAciklama"></p></section>
+    <div class="iki">
+      <section><h3>Bulgular</h3><ul id="bulgular"></ul></section>
+      <section>
+        <h3>Çip haritası</h3>
+        <canvas id="harita" role="img" aria-label="Çip içeriğinin haritası"></canvas>
+        <p id="haritaBilgi"></p>
+        <ul class="lejant"><li class="veri">Veri</li><li class="ff">FF (boş)</li><li class="sifir">00</li><li class="fark">Farklı</li></ul>
+      </section>
+    </div>
+    <section id="farkBolumu" hidden><h3>Farklı adresler</h3><div class="kaydir"><table><thead><tr><th>Başlangıç</th><th>Bitiş</th><th>Farklı bayt</th><th>İlk bayt: 1. / 2. okuma</th></tr></thead><tbody id="farklar"></tbody></table></div><p id="farkNot"></p></section>
+    <section id="yapiBolumu" hidden><h3>Bulunan bölümler</h3><div class="kaydir"><table><thead><tr><th>Bölüm</th><th>Başlangıç</th><th>Bitiş</th><th>Boyut</th><th>Durum</th></tr></thead><tbody id="yapi"></tbody></table></div></section>
+    <section><h3>Dosya bilgisi</h3><dl id="bilgi"></dl></section>
+  </div>
+</main>
+<footer>Bu araç okuma hatalarının yaygın belirtilerini arar, yedeğin sağlam olduğunu garanti etmez. Orijinal yedeği her zaman sakla.</footer>
+<script src="analiz.js"></script>
+<script src="ornekler.js"></script>
+<script src="arayuz.js"></script>
+</body>
+</html>

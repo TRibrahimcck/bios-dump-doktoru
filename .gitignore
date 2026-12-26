@@ -1,0 +1,5 @@
+# BIOS yedekleri seri numarası ve lisans anahtarı içerebilir
+*.bin
+*.rom
+*.fd
+*.cap
